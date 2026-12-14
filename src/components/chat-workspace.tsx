@@ -19,6 +19,7 @@ import { AvatarBadge } from "@/components/avatar-badge";
 import { BrandLogo } from "@/components/brand-logo";
 import { MessageComposer } from "@/components/message-composer";
 import { MessageItem } from "@/components/message-item";
+import { RichText } from "@/components/rich-text";
 import {
   ChannelIcon,
   CommandPaletteModal,
@@ -190,7 +191,7 @@ export function ChatWorkspace({ initialData }: ChatWorkspaceProps) {
             : 0;
         requestAnimationFrame(() => {
           const el = threadScrollRef.current;
-          if (el) el.scrollTop = el.scrollHeight;
+          if (el) el.scrollTop = 0;
         });
       } finally {
         setThreadLoading(false);
@@ -1397,7 +1398,7 @@ export function ChatWorkspace({ initialData }: ChatWorkspaceProps) {
 
         {/* Anchored Smart Composer */}
         <MessageComposer
-          placeholder={`Message #${activeChannel.name} — try /poll, /code, /shrug, or markdown`}
+          placeholder={`Message #${activeChannel.name}...`}
           ariaLabel={`Message #${activeChannel.name}`}
           onSend={(body) => handleSendMessage(body, null)}
           onEditLastMessage={handleEditLastMessage}
@@ -1570,9 +1571,16 @@ export function ChatWorkspace({ initialData }: ChatWorkspaceProps) {
                             Unpin
                           </button>
                         </div>
-                        <p className="line-clamp-4 text-[13px] leading-relaxed text-[#374151]">
-                          {pm.body}
-                        </p>
+                        <div className="line-clamp-4">
+                          <RichText
+                            text={pm.body}
+                            knownChannelSlugs={knownChannelSlugs}
+                            onSelectChannelSlug={(slug) =>
+                              navigateToChannel(slug)
+                            }
+                            className="text-[13px] leading-relaxed text-[#374151]"
+                          />
+                        </div>
                         <button
                           type="button"
                           onClick={() => {

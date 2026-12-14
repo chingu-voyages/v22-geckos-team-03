@@ -107,3 +107,14 @@ export function formatRelativeShort(iso: string): string {
   const diffDay = Math.floor(diffHr / 24);
   return `${diffDay}d ago`;
 }
+
+export function stripMarkdown(text: string): string {
+  return text
+    .replace(/```[a-zA-Z0-9#+-]*\n?/g, "")
+    .replace(/`([^`\n]+)`/g, "$1")
+    .replace(/\*\*([^*\n]+)\*\*/g, "$1")
+    .replace(/~~([^~\n]+)~~/g, "$1")
+    .replace(/\*([^*\n]+)\*/g, "$1")
+    .replace(/\s+/g, " ")
+    .trim();
+}

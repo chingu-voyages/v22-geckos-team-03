@@ -31,6 +31,7 @@ import {
   cn,
   formatRelativeShort,
   slugifyChannel,
+  stripMarkdown,
 } from "@/lib/utils";
 
 export function ChannelIcon({
@@ -496,7 +497,7 @@ export function CommandPaletteModal({
                       </span>
                     </div>
                     <p className="mt-0.5 line-clamp-2 text-[13px] text-[#4B5563]">
-                      {hit.body}
+                      {stripMarkdown(hit.body)}
                     </p>
                   </div>
                 </button>

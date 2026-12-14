@@ -45,7 +45,7 @@ export function PollCard({
             onClick={() => onVote(messageId, option.index)}
             data-testid={`poll-option-${messageId}-${option.index}`}
             className={cn(
-              "group relative flex w-full items-center justify-between overflow-hidden rounded-lg border px-3 py-2 text-left transition",
+              "group relative flex w-full items-center justify-between gap-3 overflow-hidden rounded-lg border px-3 py-2 text-left transition",
               option.votedByMe
                 ? "border-[#93C5FD] bg-white shadow-[0_1px_2px_rgba(29,78,216,0.06)]"
                 : "border-[#E5E7EB] bg-white hover:border-[#CBD5E1] hover:bg-[#FFFFFF]"
@@ -61,16 +61,16 @@ export function PollCard({
               style={{ width: `${option.percentage}%` }}
             />
 
-            <span className="relative z-10 flex items-center gap-2 text-[13.5px] font-medium text-[#111827]">
+            <span className="relative z-10 flex min-w-0 items-center gap-2 text-[13.5px] font-medium text-[#111827]">
               {option.votedByMe ? (
                 <CheckCircle2 className="h-4 w-4 shrink-0 text-[#1D4ED8]" />
               ) : (
                 <Circle className="h-4 w-4 shrink-0 text-[#9CA3AF] group-hover:text-[#1D4ED8]" />
               )}
-              <span>{option.label}</span>
+              <span className="break-words">{option.label}</span>
             </span>
 
-            <span className="font-mono-tabular relative z-10 flex items-center gap-2 text-[12px]">
+            <span className="font-mono-tabular relative z-10 flex shrink-0 items-center gap-2 whitespace-nowrap text-[12px]">
               <span className="text-[#6B7280]">
                 {option.votes} {option.votes === 1 ? "vote" : "votes"}
               </span>

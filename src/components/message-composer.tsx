@@ -205,7 +205,7 @@ export function MessageComposer({
           disabled={disabled}
           placeholder={placeholder}
           aria-label={ariaLabel}
-          className="block max-h-[180px] min-h-[42px] w-full resize-none bg-transparent px-3.5 pt-2.5 pb-1.5 text-[14.5px] leading-[1.5] text-[#111827] placeholder:text-[#9CA3AF] focus:outline-none"
+          className="block max-h-[180px] min-h-[42px] w-full resize-none bg-transparent px-3.5 pt-2.5 pb-1.5 text-[14.5px] leading-[1.5] text-[#111827] placeholder:truncate placeholder:text-[#9CA3AF] focus:outline-none"
         />
 
         <div className="flex items-center justify-between gap-2 px-2.5 pb-2">
