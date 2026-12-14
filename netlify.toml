@@ -1,6 +1,0 @@
-[build]
-  publish = "public"
-  command = "npm run build"
-  functions = "functions"
-[build.environment]
-  NODE_VERSION = "14"

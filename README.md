@@ -1,99 +1,81 @@
 # Serverless Chat
 
-💬 **[Chat App](https://sl-chat-app.netlify.app/)** | Voyage-22 | https://chingu.io/
+**Live App:** [serverless-chat-lovat.vercel.app](https://serverless-chat-lovat.vercel.app)  
+**Chingu Voyage-22** · `v22-geckos-team-03` · [chingu.io](https://chingu.io/)
 
-### A chat web app to provide real-time communication between multiple users via messages, powered by Serverless tech!
+A real-time multi-channel team & community messaging workspace rebuilt with a **Precision Swiss Daylight Studio** aesthetic on **Next.js 16**, **Neon Serverless Postgres**, and **Drizzle ORM** — designed for zero-login-wall first paint and forever-alive **$0/month** scale-to-zero serverless hosting.
 
-<p align="center">
-  <img alt="preview login"src="ez.gif">
-  <img alt="preview chat"src="ez2.gif">
-</p>
+---
 
 ## Features
 
-⚡ Serverless functionality w/ Netlify Functions
+- **Zero Login Wall & Flexible Identity:** Opens directly into `#general` with an active guest handle, 1-click **Demo Persona Switcher**, customizable display name/status/presence, and full persistent **Sign Up / Sign In / Sign Out** backed by Postgres (`bcryptjs` + signed `HttpOnly` `jose` JWT cookies).
+- **Multi-Channel Workspace:** Default channels (`#general`, `#ship-log`, `#design-crit`, `#watercooler`) plus a **Create Channel** modal with custom slug preview, topic, and icon selector.
+- **Forever-Alive Real-Time Sync:** Optimistic client sending paired with **Smart Adaptive Incremental Cursor Polling** (`GET /api/channels/[id]/messages?after=<lastId>`) backed by a composite `(channel_id, id)` index:
+  - Polls every **2.5s** while active
+  - Backs off to **10s** after 60s idle
+  - **Pauses completely** when `document.hidden === true` or idle >3 minutes so Neon Postgres scales cleanly to zero
+  - Catches up immediately on `visibilitychange` or window focus
+- **Split-Pane Threaded Replies:** Hover any message to open a deep-linkable (`?thread=<id>`) split-pane thread drawer with live reply counters and author monograms.
+- **Emoji Reactions, Pins & Message Editing:** Hover quick-react bar (`👍 ❤️ 🚀 👀`), toggleable reaction pills, channel pins drawer, inline editing (`↑` Up Arrow to quick-edit your latest message), and own-message deletion.
+- **Slash Commands & Rich Formatting:** Interactive `/poll` live-voting cards, syntax-formatted `/code` blocks with 1-click copy, `/shrug`, `/me`, Markdown inline code/bold/italic, `@mentions`, and clickable `#channel` links.
+- **Global `⌘K` Command & Search Palette:** Fuzzy jump to channels and search messages across all channels and threads from anywhere.
+- **Responsive Daylight UI:** 3-pane desktop layout (`1440px`) and smooth slide-over drawers on mobile (`390px`), crafted with crisp vector SVG branding and geometric monogram presence badges (zero external image hotlinks).
 
-⚡ Login & auth w/ Netlify Identity
+---
 
-⚡ Realtime chat & managed websockets w/ Pusher
+## Tech Stack
 
-⚡ Chat history backed by FaunaDB
+| Layer | Technology |
+| :--- | :--- |
+| **Framework** | Next.js 16 (App Router) + React 19 + TypeScript 7 |
+| **Styling** | Tailwind CSS v4 (`Space Grotesk`, `Inter`, `IBM Plex Mono`) + Lucide Icons |
+| **Database** | Neon Serverless Postgres (`@neondatabase/serverless` HTTP driver) |
+| **ORM & Validation** | Drizzle ORM + Drizzle Kit + Zod v4 |
+| **Auth** | In-app Postgres credentials (`bcryptjs`) + signed `HttpOnly` cookies (`jose`) |
+| **Hosting & CI/CD** | Vercel (`iad1`, Node 24.x) + GitHub Actions (`.github/workflows/deploy.yml`) |
 
-**[See it live!](https://sl-chat-app.netlify.app/)**
+---
 
-## The 🦎 Team
+## Local Development
 
-**[Adam Shaffer](https://github.com/GreatDeveloper66)**, **[Armchair Traveller](https://github.com/armchair-traveller)**, **[David](https://github.com/dmedford)**, and **Kevin F**.
+### Prerequisites
+- Node.js `24.x`
+- `pnpm` `12.x`
+- A Neon Postgres database (`DATABASE_URL` + `AUTH_SECRET`)
 
-## Technologies Used
+### Setup
 
-**Web Framework:** [Svelte](https://svelte.dev/)
+```bash
+# 1. Install dependencies
+pnpm install
 
-- Next generation component framework that is touted as the "un-framework" as its magic is done during compile-time. By generating standard run-of-the-mill JavaScript from framework specific syntax, it can selectively produce code that it needs to run, and no further. This results in low bundle sizes and performant applications for little cost, while maintaining a great developer experience. Its declarative syntax closely resembles vanilla JavaScript plus a large variety of shorthand conveniences, but without the extra mental overhead of manually writing every DOM manipulation.
+# 2. Pull environment variables from Vercel (or create .env.local with DATABASE_URL & AUTH_SECRET)
+vercel env pull .env.local
 
-**App Framework:** [Sapper](https://sapper.svelte.dev/)
+# 3. Push the relational schema & composite indexes to Neon
+pnpm db:push
 
-- A Svelte web application framework that's small and performant just like Svelte, heavily inspired by Next.js.
+# 4. Run the idempotent seed script
+pnpm db:seed
 
-**Database**: [FaunaDB](https://fauna.com/)
+# 5. Start the local dev server
+pnpm dev
+```
 
-- Offers a database for Serverless applications that does not require worrying about latency, provisioning, scale, or database correctness. On top of that, it is ACID compliant. Because of these reasons it is simple, reliable, and productive to work in. Built-in GraphQL support.
+### Verification Commands
 
-**Realtime:** [Pusher Channels](https://pusher.com/channels)
+```bash
+pnpm typecheck   # TypeScript 7 strict typecheck
+pnpm build       # Production Next.js build (works without DATABASE_URL)
+```
 
-- Offers managed websocket connections, and fallbacks in the cases where websockets aren't available. It can do pretty much everything you'd want live like collaboration/activity feeds and messaging. Dating all the way back from 2011, their reliability is no small feat.
+---
 
-**Deployment:** [Netlify](https://www.netlify.com/)
+## Original Voyage-22 Geckos Team 03
 
-- The golden standard for JAM (JavaScript, APIs, and Markup) stack app hosting. Has a myriad of features built-in without need for configuration like CI/CD, plugins, CDN, and much more. Essentially an entire platform with its ability to easily add dynamic functionality like user identity, Serverless functions, forms, analytics... the list goes on and on. Simply link to a repo and start developing!
-
-## How to Deploy
-
-<details>
-
-  <summary><strong>These instructions allow you to deploy your very own instance of this chat app</strong></summary>
-
-  1. Clone the repo and deploy it to Netlify. See [how to create deploys](https://docs.netlify.com/site-deploys/create-deploys/#deploy-with-git).
-  2. In your app's Netlify dashboard, [Enable Identity](https://docs.netlify.com/visitor-access/identity/#enable-identity-in-the-ui). 
-      - **Note that** you can enable any extra login integrations you want here through *Settings and usage*, e.g. GitHub or Google login options
-  3. Next, setup a new database with [FaunaDB](https://fauna.com/). Take note of the database's given secret/key because you'll need it later! 
-  4. Inside the database's UI, click the GRAPHQL tab and upload `schema.gql` from the root of your app's repo. This prepares the database to accept your app's messages!
-  5. Now, setup realtime with [Pusher](https://pusher.com/) by creating a new Channels app through your dashboard. Make sure you select `us3` as your cluster because you can't change this later!
-  6. In your Pusher app's dashboard, go to the App Keys tab and take note the values for `app_id`, `key`, and `secret` because we'll need it soon! 
-      - For those concerned with security implications of these values, only the `secret` should be kept strictly confidential, never reveal it to clients.
-  7. In your app's repo, add your Pusher key value (not the secret!) by modifying `PUSHER_KEY`'s value in `src/utils/Pusher.js`. This will allow clients to subscribe to your chat's channel. Commit the change.
-  8. In your app's Netlify dashboard, go to **Site settings > Build & Deploy > Environment**. Add the environment variable values noted before as:
-      - `FAUNA_SECRET`
-      - `PUSHER_APP_ID`
-      - `PUSHER_KEY`
-      - `PUSHER_SECRET`
-  9. Finally, head to **Deploys** and trigger a deploy.
-  
-  Serverless functions are already enabled and configured through the `netlify.toml` config. There's nothing you need to do here.
-
-  Congrats, you now have your own Serverless chat app! 🥳 Your secret keys are protected through Serverless functions and there aren't any servers you need to manage! All of this remains in generous free tiers.
-  
-</details>
-
-
-## Development
-
-For development, you'll need to [install the Netlify CLI](https://docs.netlify.com/cli/get-started/#installation) for the Serverless functions to work locally.
-
-Once installed, run `npm i` in your app's root directory to install dependencies. To initialize the environment variables you have two options...
-
-**Option 1: Login method** (for main contributor or solo teams, fastest) - `ntl link` to link to your site. Select your current git remote origin for ease of linking. Environment variables will automatically be obtained from the site and you'll be able to develop on your machine.
-
-**Option 2: `.env` method** (for additional team members) - Create a `.env` file in your app's root directory and add in the environment variables obtained from the deploy instructions. **Make sure not to commit this to the repo**, there's a `.gitignore` to ignore it but it's crucial to understand secrets should not be shown in the codebase.
-
-**Note**: When developing locally, you cannot use Oauth (external providers) like GitHub to test. Only traditional email and password login will work. See [this issue](https://github.com/netlify/netlify-identity-widget/issues/86) for more details.
-
-After following either option, run `ntl dev` and you're ready to go. You will still need a network connection. Uncomment `username = "dev_env"` in `src/components/Chat.svelte` to test chat functionalities without logging in.
-
-## Contributing
-
-Pull requests are welcome. For major changes, please open an issue first to discuss what you would like to change.
+Created originally during Chingu Voyage-22 by **[Adam Shaffer](https://github.com/GreatDeveloper66)**, **[Armchair Traveller](https://github.com/armchair-traveller)**, **[David](https://github.com/dmedford)**, and **Kevin F**, and modernized from Sapper/Fauna/Pusher/Netlify to Next.js 16 + Neon Postgres + Vercel.
 
 ## License
 
-[MIT](https://choosealicense.com/licenses/mit/)
+[MIT](./LICENSE.md)
